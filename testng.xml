@@ -1,0 +1,10 @@
+<suite name="Suite" parallel="methods" thread-count="2">
+
+    <test name="Tests">
+        <classes>
+            <class name="testcases.LoginTest"/>
+            <class name="testcases.GoogleTest"/>
+        </classes>
+    </test>
+
+</suite>
