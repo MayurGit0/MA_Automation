@@ -2,8 +2,8 @@
 
     <test name="Tests">
         <classes>
-            <class name="testcases.LoginTest"/>
-            <class name="testcases.GoogleTest"/>
+            <class name="testcases.login.LoginTest"/>
+            <class name="testcases.common.GoogleTest"/>
         </classes>
     </test>
 

@@ -7,7 +7,7 @@ import org.openqa.selenium.support.ui.*;
 public class WaitUtils {
 
     WebDriver driver;
-    WebDriverWait wait;
+    public WebDriverWait wait;
 
     public WaitUtils(WebDriver driver) {
         this.driver = driver;

@@ -1,0 +1,15 @@
+<suite name="Regression Suite">
+    <test name="Regression Tests">
+
+        <groups>
+            <run>
+                <include name="regression"/>
+            </run>
+        </groups>
+
+        <packages>
+            <package name="testcases"/>
+        </packages>
+
+    </test>
+</suite>

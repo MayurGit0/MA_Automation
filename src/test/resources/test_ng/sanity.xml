@@ -1,0 +1,15 @@
+<suite name="Sanity Suite">
+    <test name="Sanity Tests">
+
+        <groups>
+            <run>
+                <include name="sanity"/>
+            </run>
+        </groups>
+
+        <packages>
+            <package name="testcases"/>
+        </packages>
+
+    </test>
+</suite>

@@ -1,4 +1,4 @@
-package testcases;
+package testcases.common;
 
 import org.testng.annotations.Test;
 import base.BaseTest;
