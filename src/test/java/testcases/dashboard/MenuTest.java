@@ -24,11 +24,11 @@ public class MenuTest extends BaseTest {
 
         DashboardPage dashboard = new DashboardPage(getDriver());
 
-        dashboard.waitForLoaderToDisappear();
+        dashboard.resetMenu();
 
         String[] menus = {
                 "Home",
-                "PartnerHub",
+                "Partner Hub",
                 "Lead Hub",
                 "Subscriber Management",
                 "Revenue Management",
@@ -42,16 +42,36 @@ public class MenuTest extends BaseTest {
                 "Diameter"
         };
 
+        StringBuilder failedMenus = new StringBuilder();
+
         for (String menu : menus) {
 
-            System.out.println("Clicking menu: " + menu);
+            try {
+                System.out.println("Clicking menu: " + menu);
 
-            dashboard.clickMenu(menu);
+                dashboard.clickMenu(menu);
 
-            Assert.assertTrue(
-                    dashboard.isPageLoaded(menu.split(" ")[0]), // handle partial match
-                    "Page not loaded for: " + menu
-            );
+                // optional validation
+                Assert.assertTrue(
+                        dashboard.isPageLoaded(menu.split(" ")[0])
+                );
+
+                System.out.println("PASSED: " + menu);
+
+            } catch (Exception e) {
+
+                System.out.println("FAILED: " + menu);
+
+                failedMenus.append(menu).append(", ");
+            }
+        }
+
+        // 🔥 FINAL ASSERT
+        if (failedMenus.length() > 0) {
+
+            Assert.fail("Menus failed: " + failedMenus.toString());
         }
     }
+
+
 }

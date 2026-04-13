@@ -17,6 +17,7 @@ public class DashboardPage {
 
     By dashboardHeader = By.xpath("//h1[contains(text(),'Dashboard')]");
     By loader = By.cssSelector(".ngx-spinner-overlay");
+    By menuToggle = By.xpath("//button//span[contains(@class,'mat-mdc-button-touch-target')]");
 
     public DashboardPage(WebDriver driver) {
         this.driver = driver;
@@ -29,8 +30,8 @@ public class DashboardPage {
 
     public void clickMenu(String menuName) {
 
-        // 🔥 FLEXIBLE LOCATOR (IMPORTANT CHANGE)
-        By menu = By.xpath("//span[contains(@class,'hide-menu') and contains(text(),'" + menuName + "')]");
+        // 🔥 PURE TEXT BASED (NO CLASS DEPENDENCY)
+        By menu = By.xpath("//span[normalize-space()='" + menuName + "']");
 
         waitForLoaderToDisappear();
 
@@ -39,7 +40,6 @@ public class DashboardPage {
         try {
             element.click();
         } catch (Exception e) {
-
             System.out.println("JS Click used for: " + menuName);
             ((JavascriptExecutor) driver).executeScript("arguments[0].click();", element);
         }
@@ -64,5 +64,26 @@ public class DashboardPage {
         } catch (Exception e) {
             System.out.println("Loader not found or already disappeared");
         }
+    }
+
+    public void toggleMenu() {
+
+        waitForLoaderToDisappear();
+
+        WebElement toggle = wait.waitForElementVisible(menuToggle);
+
+        try {
+            toggle.click();
+        } catch (Exception e) {
+            ((JavascriptExecutor) driver).executeScript("arguments[0].click();", toggle);
+        }
+    }
+
+    public void resetMenu() {
+
+        System.out.println("Resetting menu (close → open)");
+
+        toggleMenu(); // close
+        toggleMenu(); // open
     }
 }
